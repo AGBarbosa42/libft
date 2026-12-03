@@ -1,28 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstsize                                         :+:      :+:    :+:   */
+/*   ft_lstmap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: asoares <asoares@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 14:13:13 by asoares           #+#    #+#             */
-/*   Updated: 2026/12/03 14:13:14 by asoares          ###   ########.fr       */
+/*   Created: 2026/12/03 14:16:28 by asoares           #+#    #+#             */
+/*   Updated: 2026/12/03 15:13:59 by asoares          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_lstsize(t_list *lst)
+t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
-	t_list	*x;
-	int		i;
+	t_list	*new_l;
+	t_list	*new_n;
+	void	*content;
 
-	x = lst;
-	i = 0;
-	while (x)
+	if (!lst || !f || !del)
+		return (NULL);
+	new_l = NULL;
+	while (lst)
 	{
-		x = x->next;
-		i++;
+		content = f(lst->content);
+		new_n = ft_lstnew(content);
+		if (!new_n)
+		{
+			del(content);
+			ft_lstclear(&new_l, del);
+			return (NULL);
+		}
+		ft_lstadd_back(&new_l, new_n);
+		lst = lst->next;
 	}
-	return (i);
+	return (new_l);
 }

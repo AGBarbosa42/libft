@@ -1,33 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strncmp                                         :+:      :+:    :+:   */
+/*   ft_lstsize.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: asoares <asoares@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 16:15:10 by asoares           #+#    #+#             */
-/*   Updated: 2026/11/19 16:15:12 by asoares          ###   ########.fr       */
+/*   Created: 2026/12/03 14:13:13 by asoares           #+#    #+#             */
+/*   Updated: 2026/12/03 15:11:50 by asoares          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_strncmp(const char *s1, const char *s2, size_t n)
+unsigned int	ft_lstsize(t_list *lst)
 {
-	size_t	i;
+	t_list	*x;
+	unsigned int		i;
 
+	x = lst;
 	i = 0;
-	if (n == 0)
-		return (0);
-	while (n && *s1 && *s2)
+	while (x)
 	{
-		if ((unsigned char)*s1 != (unsigned char)*s2)
-			return ((unsigned char)*s1 - (unsigned char)*s2);
-		s1++;
-		s2++;
-		n--;
+		x = x->next;
+		i++;
 	}
-	if (n == 0)
-		return (0);
-	return ((unsigned char)*s1 - (unsigned char)*s2);
+	return (i);
 }

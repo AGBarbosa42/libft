@@ -1,39 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstmap                                          :+:      :+:    :+:   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: asoares <asoares@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 14:16:28 by asoares           #+#    #+#             */
-/*   Updated: 2026/12/03 14:16:30 by asoares          ###   ########.fr       */
+/*   Created: 2026/11/19 15:50:32 by asoares           #+#    #+#             */
+/*   Updated: 2026/12/03 15:10:28 by asoares          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
+size_t	ft_strlen(const char *str)
 {
-	t_list	*new_l;
-	t_list	*new_n;
-	void	*content;
+	size_t	i;
 
-	if (!lst || !f)
-		return (NULL);
-	new_l = NULL;
-	while (lst)
+	i = 0;
+	while (str[i] != '\0')
 	{
-		content = f(lst->content);
-		new_n = ft_lstnew(content);
-		if (!new_n)
-		{
-			if (del)
-				del(content);
-			ft_lstclear(&new_l, del);
-			return (NULL);
-		}
-		ft_lstadd_back(&new_l, new_n);
-		lst = lst->next;
+		i++;
 	}
-	return (new_l);
+	return (i);
 }
