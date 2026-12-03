@@ -1,4 +1,4 @@
-This project has been created as part of the 42 curriculum by asoares.
+*This project has been created as part of the 42 curriculum by asoares.*
 
 Libft
 Description
@@ -66,3 +66,7 @@ C Standard Library Documentation — Reference for standard C functions.
 Linux Manual Pages — Documentation about C functions and system calls.
 GNU Make Manual — Reference for compilation and Makefiles.
 C Programming Language — General reference for the C programming language.
+
+AI Usage
+
+AI was used as a support tool to review the project against the subject, to help fix errors in the Makefile and in some functions, and to help write the read me file.

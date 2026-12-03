@@ -6,7 +6,7 @@
 /*   By: asoares <asoares@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:13:13 by asoares           #+#    #+#             */
-/*   Updated: 2026/12/03 15:11:50 by asoares          ###   ########.fr       */
+/*   Updated: 2026/12/03 15:36:16 by asoares          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 unsigned int	ft_lstsize(t_list *lst)
 {
-	t_list	*x;
-	unsigned int		i;
+	t_list			*x;
+	unsigned int	i;
 
 	x = lst;
 	i = 0;
